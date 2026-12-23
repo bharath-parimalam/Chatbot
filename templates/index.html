@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with a file</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Chat with a file</h1>
+    <div class="file">
+      <span id="file-name">No file yet</span>
+      <button type="button" id="choose">Upload file</button>
+      <input type="file" id="file" accept="{{ accept }}" hidden>
+    </div>
+  </header>
+  {% if not ai_on %}
+  <p class="notice">Basic search mode: you'll see matching passages, not written answers. Add an API key to <code>.env</code> and restart to turn on AI answers.</p>
+  {% endif %}
+  <main id="chat" aria-live="polite">
+    <div class="empty" id="empty">
+      <h2>Drop a file here</h2>
+      <p>PDF, Word (.docx), text, Markdown or CSV, up to 20 MB. Then ask anything about it.</p>
+    </div>
+  </main>
+  <form id="form">
+    <input id="question" aria-label="Your question" placeholder="Upload a file to start" maxlength="4000" autocomplete="off" disabled>
+    <button id="send" disabled>Ask</button>
+  </form>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
